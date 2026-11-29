@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Ella & Iva! 👯‍♀️🎉 - Interactive Birthday Card</title>
+    
+    <!-- Security: Block Search Engine Crawlers & Archival -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    
+    <!-- Social Preview Meta Tags -->
+    <meta property="og:title" content="A Special Birthday Surprise For Ella & Iva! 🎂👯‍♀️">
+    <meta property="og:description" content="Tap to open your interactive digital birthday card, Ella & Iva!">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#ff5e7e">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body class="theme-sunset">
+
+    <!-- Background Sparkles Container -->
+    <div class="bg-sparkles" id="bg-sparkles"></div>
+
+    <!-- Floating Top Bar Controls -->
+    <div class="floating-nav">
+        <button id="btn-audio-toggle" class="floating-btn" title="Toggle Birthday Music" aria-label="Toggle Sound">
+            🔇
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- ========================================== -->
+        <!-- STAGE 1: THE MYSTERY ENVELOPE -->
+        <!-- ========================================== -->
+        <section id="stage-envelope">
+            <div class="open-prompt">
+                <span>💌</span> You've received a special birthday card!
+            </div>
+
+            <div class="envelope-wrapper" id="envelope-wrapper" title="Click or tap to open your card!">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+                    
+                    <!-- Letter peaking inside -->
+                    <div class="letter-preview">
+                        <div style="font-size: 28px; margin-bottom: 4px;">🎂</div>
+                        <h4 id="envelope-to" style="font-family: 'Fredoka', cursive; color: #e11d48; margin-bottom: 2px;">For: Ella & Iva 👯‍♀️</h4>
+                        <p id="envelope-from" style="font-size: 0.85rem; color: #64748b;">With love, Alex</p>
+                        <span style="font-size: 0.75rem; color: #f43f5e; margin-top: 8px; font-weight: 600;">Tap to read wishes ✨</span>
+                    </div>
+
+                    <!-- Envelope Pocket -->
+                    <div class="envelope-pocket"></div>
+                    <div class="envelope-pocket-inner"></div>
+
+                    <!-- Envelope Flap -->
+                    <div class="envelope-flap"></div>
+
+                    <!-- Wax Seal -->
+                    <div class="wax-seal">
+                        <span>🎁</span>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 500;">
+                (Tap the seal to break it open!)
+            </p>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 2: THE CELEBRATION EXPERIENCE -->
+        <!-- ========================================== -->
+        <section id="stage-card">
+            <main class="celebration-card">
+
+                <!-- Header -->
+                <header class="card-header">
+                    <div class="birthday-badge" id="card-badge">🎈 Happy Birthday Twins!</div>
+                    <h1 class="recipient-title" id="recipient-name">Ella & Iva! 👯‍♀️🎉</h1>
+                    <p class="sender-tagline" id="sender-tagline">Sent with love by Alex ❤️</p>
+                </header>
+
+                <!-- SECTION 1: INTERACTIVE CAKE & CANDLES -->
+                <section class="cake-section">
+                    <div class="cake-instructions">
+                        <span>✨ Make a wish & blow out the candles together!</span>
+                    </div>
+
+                    <div class="cake-stage">
+                        <!-- Candles Row -->
+                        <div class="candles-row" id="candles-container">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+
+                        <!-- Top Tier -->
+                        <div class="cake-tier-top"></div>
+
+                        <!-- Cherry/Strawberry Accents -->
+                        <div class="cake-cherry"></div>
+
+                        <!-- Bottom Tier -->
+                        <div class="cake-tier-bottom"></div>
+
+                        <!-- Cake Plate -->
+                        <div class="cake-plate"></div>
+                    </div>
+
+                    <div style="margin-top: 18px;">
+                        <button id="btn-blow-candles" class="btn-blow">
+                            <span>🎂💨 Blow Out Candles</span>
+                        </button>
+                    </div>
+
+                    <div class="wish-banner" id="wish-banner">
+                        🌟 May all your wishes come true this year! 🌟
+                    </div>
+                </section>
+
+                <!-- SECTION 2: POP THE BALLOONS MINI-GAME -->
+                <section class="balloons-section">
+                    <h2 class="section-title">🎈 Pop The Balloons!</h2>
+                    <p class="section-subtitle">Each balloon holds a secret birthday wish for you. Tap to pop them!</p>
+
+                    <div class="balloons-grid" id="balloons-container">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION 3: HEARTFELT LETTER -->
+                <section class="letter-section">
+                    <article class="letter-paper">
+                        <h3 class="letter-heading" id="letter-recipient">Dearest Ella & Iva,</h3>
+                        <p class="letter-body" id="letter-content">
+                            Wishing the happiest of birthdays to the most amazing twins! May this year bring both of you double the joy, twice the laughter, and endless unforgettable adventures. Watching the incredible bond, kindness, and energy you both share is pure magic. Thank you for being such wonderful friends—here's to celebrating the dynamic duo you are!
+                        </p>
+                        <div class="letter-signature" id="letter-sender">
+                            Always, Alex
+                        </div>
+
+                        <!-- Interactive Love Button -->
+                        <div class="send-love-container">
+                            <button id="btn-send-love" class="btn-love">
+                                <span>💖 Send Love & Hugs Back!</span>
+                            </button>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 4: VIRTUAL GIFT CARDS FOR ELLA & IVA -->
+                <section class="gift-cards-section">
+                    <h2 class="section-title">🎁 Birthday Surprises For Each Of You!</h2>
+                    <p class="section-subtitle">Alex has picked out a special birthday treat for each twin!</p>
+
+                    <div class="gift-cards-grid">
+                        <!-- Ella's Gift Card -->
+                        <div class="gift-voucher-card voucher-ella">
+                            <div class="gift-ribbon-badge">🎀 For Ella</div>
+                            <div class="gift-icon-wrap">🎁</div>
+                            <h3 class="gift-voucher-title">Ella's Birthday Gift</h3>
+                            <p class="gift-voucher-desc">A special birthday surprise chosen just for Ella! Alex will send your digital gift card directly to you.</p>
+                            <button id="gift-link-ella" class="btn-claim-gift" style="border: none; cursor: pointer;">
+                                <span>🎁 Unwrap Surprise ↗</span>
+                            </button>
+                        </div>
+
+                        <!-- Iva's Gift Card -->
+                        <div class="gift-voucher-card voucher-iva">
+                            <div class="gift-ribbon-badge">🎀 For Iva</div>
+                            <div class="gift-icon-wrap">🎁</div>
+                            <h3 class="gift-voucher-title">Iva's Birthday Gift</h3>
+                            <p class="gift-voucher-desc">A special birthday surprise chosen just for Iva! Alex will send your digital gift card directly to you.</p>
+                            <button id="gift-link-iva" class="btn-claim-gift" style="border: none; cursor: pointer;">
+                                <span>🎁 Unwrap Surprise ↗</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </section>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FLOATING ACTION BUTTON: CUSTOM CARD CREATOR -->
+    <!-- ========================================== -->
+    <button class="creator-fab" id="btn-open-creator" title="Customize this card for your own friend!">
+        <span>✨</span> Create Your Own Card
+    </button>
+
+    <!-- ========================================== -->
+    <!-- MODAL: CARD BUILDER & SHAREABLE LINK -->
+    <!-- ========================================== -->
+    <div class="modal-overlay" id="creator-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">✨ Card Creator</h3>
+                <button class="modal-close" id="btn-close-creator" aria-label="Close">&times;</button>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 20px;">
+                Customize this interactive card for any friend and get a personalized link to send them instantly!
+            </p>
+
+            <form id="creator-form">
+                <div class="form-group">
+                    <label class="form-label" for="input-to">Who is this for? (Names)</label>
+                    <input type="text" id="input-to" class="form-input" placeholder="e.g. Ella & Iva" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-from">Who is this from? (Your Name)</label>
+                    <input type="text" id="input-from" class="form-input" placeholder="e.g. Alex" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-age">Milestone or Age (Optional)</label>
+                    <input type="text" id="input-age" class="form-input" placeholder="e.g. 21st, 25th, or leave blank">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-theme">Color Theme</label>
+                    <select id="input-theme" class="form-select">
+                        <option value="sunset">🌸 Sunset Glow (Pastel Pink & Peach)</option>
+                        <option value="cosmic">🌌 Cosmic Starlight (Midnight Violet & Stars)</option>
+                        <option value="mint">🌿 Mint & Emerald (Fresh & Peaceful)</option>
+                        <option value="confetti">🎉 Birthday Confetti (Vibrant Magenta & Gold)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-message">Your Personal Birthday Message</label>
+                    <textarea id="input-message" class="form-textarea" placeholder="Write your heartfelt birthday wishes here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-gift-pin">Gift Card Security PIN (Default: 2004)</label>
+                    <input type="text" id="input-gift-pin" class="form-input" value="2004" maxlength="6" placeholder="2004">
+                </div>
+
+                <button type="submit" class="btn-generate">
+                    🪄 Generate Shareable Link
+                </button>
+            </form>
+
+            <div class="generated-link-box" id="link-container" style="display: none;">
+                <input type="text" id="share-link-input" class="link-input" readonly>
+                <button id="btn-copy-link" class="btn-copy">📋 Copy Link</button>
+                <button id="btn-preview-link" class="btn-copy" style="background: #4b5563;">👀 Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: PIN UNLOCK FOR VIRTUAL GIFT CARDS -->
+    <!-- ========================================== -->
+    <div class="modal-overlay" id="pin-modal">
+        <div class="modal-card" style="max-width: 420px; text-align: center; padding: 32px 24px;">
+            <div class="modal-header" style="justify-content: flex-end; margin-bottom: 5px;">
+                <button class="modal-close" id="btn-close-pin" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="pin-lock-icon">🔒</div>
+            <h3 class="modal-title" id="pin-modal-title" style="margin-bottom: 6px;">Unlock Birthday Gift!</h3>
+            <p style="font-size: 0.95rem; color: #6b7280; margin-bottom: 22px;" id="pin-modal-desc">
+                Enter the 4-digit birthday PIN to reveal your gift card:
+            </p>
+
+            <form id="pin-form">
+                <div class="pin-inputs-wrap">
+                    <input type="password" id="pin-input" class="pin-input-field" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+                </div>
+
+                <div id="pin-error-msg" class="pin-error-msg">
+                    ❌ Incorrect PIN. Try your birth year!
+                </div>
+
+                <button type="submit" class="btn-unlock-pin" id="btn-submit-pin">
+                    🎁 Reveal My Gift Card
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
