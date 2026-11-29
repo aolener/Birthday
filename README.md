@@ -10,7 +10,7 @@ A beautifully crafted, mobile-friendly interactive digital birthday card web app
 - **🎵 Music Box Synthesizer (Zero External Files)**: Built with the Web Audio API to play a sweet celesta/music box rendition of *"Happy Birthday"* plus interactive sound effects (candle blow, balloon pop, harp chime, kalimba). Mute/unmute button included.
 - **🎂 Interactive Birthday Cake**: Realistic flickering candle flames. Friends can tap individual candles or click **"Blow Out Candles 💨"** to trigger a smoke particle animation, fanfare melody, and confetti burst.
 - **🎈 Pop The Balloons Mini-Game**: Floating balloons with bobbing animations. Tap each of the 3 balloons to pop them and reveal the wishes: *Double The Smiles*, *Endless Laughs*, and *Double Slices of Cake*!
-- **🎁 Virtual Gift Cards with PIN Protection**: Dedicated interactive vouchers for Ella & Iva protected by a 4-digit PIN (`2004`) to prevent unauthorized access or search engine scraping!
+- **🎁 Birthday Surprises with PIN Protection**: Dedicated interactive vouchers for Ella & Iva protected by a 4-digit PIN (`2004`) to unwrap their special birthday gift announcement!
 - **🛡️ Search Engine Shielding**: Includes `<meta name="robots" content="noindex, nofollow, noarchive">` so crawlers never index the page.
 - **💖 Heartfelt Letter & "Send Love Back" Button**: Handwritten aesthetic letter with a button that releases a shower of floating hearts and emojis.
 - **✨ Built-in Link Generator ("Card Creator")**: Easily generate customized cards for different friends with custom names, messages, ages, and color themes!
